@@ -1,0 +1,42 @@
+<div class="container">
+  <h2>New Project</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" type="text" formControlName="name" />
+      @if (form.get('name')?.invalid && form.get('name')?.touched) {
+        <span class="error">Name is required.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="description">Description</label>
+      <input id="description" type="text" formControlName="description" />
+      @if (form.get('description')?.invalid && form.get('description')?.touched) {
+        <span class="error">Description is required.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="teamId">Team</label>
+      <select id="teamId" formControlName="teamId">
+        <option value="" disabled>Select a team</option>
+        @for (team of teams$ | async; track team.id) {
+          <option [value]="team.id">{{ team.name }}</option>
+        }
+      </select>
+      @if (form.get('teamId')?.invalid && form.get('teamId')?.touched) {
+        <span class="error">Please select a team.</span>
+      }
+    </div>
+
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+
+    <button type="submit" [disabled]="submitting">
+      {{ submitting ? 'Creating...' : 'Create Project' }}
+    </button>
+  </form>
+</div>

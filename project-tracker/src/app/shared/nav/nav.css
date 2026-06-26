@@ -1,0 +1,82 @@
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  height: 64px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-right: 2rem;
+}
+
+.brand:hover {
+  color: var(--text);
+}
+
+.links {
+  display: flex;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+.links a {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.links a:hover {
+  color: var(--text);
+}
+
+.links a.active {
+  color: var(--accent);
+}
+
+.auth-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.auth-links a {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.auth-links a:hover {
+  color: var(--text);
+}
+
+.auth-links a.register-btn {
+  background-color: var(--accent);
+  color: white;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+}
+
+.auth-links a.register-btn:hover {
+  background-color: var(--accent-hover);
+  color: white;
+}
+
+.logout-btn {
+  background-color: transparent;
+  border: 1px solid var(--text-muted);
+  color: var(--text-muted);
+  border-radius: 6px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background-color: var(--danger);
+  border-color: var(--danger);
+  color: white;
+}

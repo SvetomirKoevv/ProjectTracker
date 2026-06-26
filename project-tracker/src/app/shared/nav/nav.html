@@ -1,0 +1,31 @@
+<nav>
+  <a class="brand" [routerLink]="['']">Project Tracker</a>
+
+  <div class="links">
+    <a
+      [routerLink]="['/projects']"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Your Projects
+    </a>
+
+    <a
+      [routerLink]="['/teams']"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Your Teams
+    </a>
+  </div>
+
+  <div class="auth-links">
+    @if (isLoggedIn) {
+      <span class="username">Hi, {{ username }}</span>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    } @else {
+      <a [routerLink]="['/login']">Login</a>
+      <a [routerLink]="['/register']" class="register-btn">Register</a>
+    }
+  </div>
+</nav>

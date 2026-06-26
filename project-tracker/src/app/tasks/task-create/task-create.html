@@ -1,0 +1,67 @@
+<div class="container">
+  <h2>New Task</h2>
+
+  @if (idError) {
+    <p class="error">{{ idError }}</p>
+  } @else if (project$ | async; as project) {
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="field">
+        <label for="title">Title</label>
+        <input id="title" type="text" formControlName="title" />
+        @if (form.controls['title'].invalid && form.controls['title'].touched) {
+          <span class="error">Title is required.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="dueDate">Due Date</label>
+        <input id="dueDate" type="date" formControlName="dueDate" />
+        @if (form.controls['dueDate'].invalid && form.controls['dueDate'].touched) {
+          <span class="error">Due date is required.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="priority">Priority</label>
+        <select id="priority" formControlName="priority">
+          <option value="" disabled>Select priority</option>
+          <option value="0">Low</option>
+          <option value="1">Medium</option>
+          <option value="2">High</option>
+        </select>
+        @if (form.controls['priority'].invalid && form.controls['priority'].touched) {
+          <span class="error">Priority is required.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label>Assign to</label>
+        @if (!project.team?.users || project.team?.users?.length === 0) {
+          <p class="muted">This team has no members yet.</p>
+        } @else {
+          <div class="assignee-chips">
+            @for (user of project.team?.users; track user.id) {
+              <label
+                class="assignee-chip"
+                [class.selected]="(form.value.assigneeIds ?? []).includes(user.id)"
+              >
+                <input type="checkbox" (change)="toggleAssignee(user.id, $event)" />
+                {{ user.username }}
+              </label>
+            }
+          </div>
+        }
+      </div>
+
+      @if (formError) {
+        <p class="error">{{ formError }}</p>
+      }
+
+      <button type="submit" [disabled]="submitting">
+        {{ submitting ? 'Creating...' : 'Create Task' }}
+      </button>
+    </form>
+  } @else {
+    <p>Loading...</p>
+  }
+</div>

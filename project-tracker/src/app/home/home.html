@@ -1,0 +1,13 @@
+<div class="hero">
+  <h1>Project Tracker</h1>
+  <p>Organize your projects and tasks in one place.</p>
+
+  @if (isLoggedIn) {
+    <a class="cta" [routerLink]="['/projects']">Go to My Projects</a>
+  } @else {
+    <div class="cta-group">
+      <a class="cta" [routerLink]="['/register']">Get Started</a>
+      <a class="cta-secondary" [routerLink]="['/login']">Log In</a>
+    </div>
+  }
+</div>

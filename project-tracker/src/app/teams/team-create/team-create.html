@@ -1,0 +1,21 @@
+<div class="container">
+  <h2>New Team</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="field">
+      <label for="name">Team Name</label>
+      <input id="name" type="text" formControlName="name" />
+      @if (form.get('name')?.invalid && form.get('name')?.touched) {
+        <span class="error">Team name is required.</span>
+      }
+    </div>
+
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+
+    <button type="submit" [disabled]="submitting">
+      {{ submitting ? 'Creating...' : 'Create Team' }}
+    </button>
+  </form>
+</div>

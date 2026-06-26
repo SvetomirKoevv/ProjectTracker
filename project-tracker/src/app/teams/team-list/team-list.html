@@ -1,0 +1,25 @@
+<div class="container">
+  <div class="page-header">
+    <h2>Teams</h2>
+    <a class="add-team-btn" [routerLink]="['/teams-create']">+ New Team</a>
+  </div>
+
+  @if (teams$ | async; as teams) {
+    @if (teams.length === 0) {
+      <p>No teams yet.</p>
+    } @else {
+      <ul>
+        @for (team of teams; track team.id) {
+          <li>
+            <a [routerLink]="['/teams', team.id]">
+              <strong>{{ team.name }}</strong>
+              <p>{{ team.users?.length ?? 0 }} member(s)</p>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  } @else {
+    <p>Loading...</p>
+  }
+</div>

@@ -1,0 +1,17 @@
+# Angular / Node
+node_modules/
+dist/
+.angular/
+*.log
+npm-debug.log*
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# OS-specific
+.DS_Store
+Thumbs.db

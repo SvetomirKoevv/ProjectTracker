@@ -1,0 +1,28 @@
+<div class="container">
+  <a [routerLink]="['/teams', id]">&larr; Back to team</a>
+
+  <h2>Add Members</h2>
+
+  @if (users$ | async; as nonMembers) {
+    @if (nonMembers.length === 0) {
+      <p class="muted">Everyone is already a member.</p>
+    } @else {
+      <ul class="user-list">
+        @for (user of nonMembers; track user.id) {
+          <li>
+            <span>{{ user.username }}</span>
+            <button [disabled]="addingUserId === user.id" (click)="addMember(user.id)">
+              {{ addingUserId === user.id ? 'Adding...' : 'Add' }}
+            </button>
+          </li>
+        }
+      </ul>
+    }
+
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+  } @else {
+    <p>Loading...</p>
+  }
+</div>

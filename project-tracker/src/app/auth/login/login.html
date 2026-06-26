@@ -1,0 +1,31 @@
+<div class="container auth-container">
+  <h2>Log In</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="field">
+      <label for="username">Email</label>
+      <input id="username" type="text" formControlName="username" />
+      @if (form.get('username')?.invalid && form.get('username')?.touched) {
+        <span class="error">Username is required.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" />
+      @if (form.get('password')?.invalid && form.get('password')?.touched) {
+        <span class="error">Password is required.</span>
+      }
+    </div>
+
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+
+    <button type="submit" [disabled]="submitting">
+      {{ submitting ? 'Logging in...' : 'Log In' }}
+    </button>
+  </form>
+
+  <p class="switch-link">Don't have an account? <a [routerLink]="['/register']">Register</a></p>
+</div>

@@ -1,0 +1,33 @@
+<div class="container">
+  @if (team$ | async; as team) {
+    <h2>{{ team.name }}</h2>
+
+    <div class="meta">
+      <p><strong>Leader:</strong> {{ team.leader?.username ?? 'Unknown' }}</p>
+    </div>
+
+    <button class="delete-btn" (click)="deleteTeam(team)">Delete Team</button>
+
+    <h3>Members</h3>
+
+    @if (!team.users || team.users.length === 0) {
+      <p class="muted">No members yet.</p>
+    } @else {
+      <ul class="member-list">
+        @for (user of team.users; track user.id) {
+          <li>
+            <span class="member-name">
+              <span class="avatar">{{ user.username.charAt(0).toUpperCase() }}</span>
+              {{ user.username }}
+            </span>
+            <button class="remove-btn" (click)="removeMember(user)">Remove</button>
+          </li>
+        }
+      </ul>
+    }
+
+    <a [routerLink]="['/teams', team.id, 'members']">Manage Members</a>
+  } @else {
+    <p>Loading...</p>
+  }
+</div>

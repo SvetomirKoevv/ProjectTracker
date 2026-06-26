@@ -1,0 +1,49 @@
+<div class="container">
+  @if (task$ | async; as task) {
+    <a [routerLink]="['/projects', projectId]">&larr; Back to project</a>
+
+    <h2>{{ task.title }}</h2>
+
+    <span class="status-badge" [class.done]="task.isCompleted">
+      {{ task.isCompleted ? 'Done' : 'Pending' }}
+    </span>
+
+    <div class="meta">
+      <p>
+        <strong>Due:</strong>
+        {{ task.dueDate ? (task.dueDate | date: 'mediumDate') : 'No due date' }}
+      </p>
+      <p><strong>Priority:</strong> {{ getPriority(task.priority) }}</p>
+    </div>
+
+    <button
+      class="complete-btn"
+      [class.completed]="task.isCompleted"
+      [disabled]="task.isCompleted"
+      (click)="markComplete(task)"
+    >
+      {{ task.isCompleted ? '✓ Completed' : 'Mark as Complete' }}
+    </button>
+
+    <button class="delete-btn" (click)="deleteTask(task)">Delete Task</button>
+    <div class="field">
+      <label>Assignees</label>
+
+      @if (!task.assignees || task.assignees.length === 0) {
+        <p class="muted">No assignees yet.</p>
+      } @else {
+        <ul class="assignee-list">
+          @for (user of task.assignees; track user.id) {
+            <li>{{ user.username }}</li>
+          }
+        </ul>
+      }
+
+      <a [routerLink]="['/projects', projectId, 'tasks', task.id, 'assignees']">
+        Manage Assignees
+      </a>
+    </div>
+  } @else {
+    <p>Loading...</p>
+  }
+</div>

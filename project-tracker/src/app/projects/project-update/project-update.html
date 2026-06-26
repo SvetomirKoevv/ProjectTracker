@@ -1,0 +1,29 @@
+<div class="container">
+  <h2>New Project</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" type="text" formControlName="name" />
+      @if (form.get('name')?.invalid && form.get('name')?.touched) {
+        <span class="error">Name is required.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="description">Name</label>
+      <input id="description" type="text" formControlName="description" />
+      @if (form.get('description')?.invalid && form.get('description')?.touched) {
+        <span class="error">Description is required.</span>
+      }
+    </div>
+
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+    <br />
+
+    <button type="submit" [disabled]="submitting">
+      {{ submitting ? 'Creating...' : 'Update Project' }}
+    </button>
+  </form>
+</div>

@@ -1,0 +1,63 @@
+<div class="container auth-container">
+  <h2>Register</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" type="text" formControlName="username" />
+      @if (form.get('username')?.invalid && form.get('username')?.touched) {
+        <span class="error">Username is required.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" />
+      @if (form.get('email')?.invalid && form.get('email')?.touched) {
+        <span class="error">A valid email is required.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="firstName">First Name</label>
+      <input id="firstName" type="text" formControlName="firstName" />
+      @if (form.get('firstName')?.invalid && form.get('firstName')?.touched) {
+        <span class="error">First name is required.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="lastName">Last Name</label>
+      <input id="lastName" type="text" formControlName="lastName" />
+      @if (form.get('lastName')?.invalid && form.get('lastName')?.touched) {
+        <span class="error">Last name is required.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" />
+      @if (form.get('password')?.invalid && form.get('password')?.touched) {
+        <span class="error">Password must be at least 6 characters.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="confirmPassword">Confirm Password</label>
+      <input id="confirmPassword" type="password" formControlName="confirmPassword" />
+      @if (form.errors?.['passwordMismatch'] && form.get('confirmPassword')?.touched) {
+        <span class="error">Passwords do not match.</span>
+      }
+    </div>
+
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+
+    <button type="submit" [disabled]="submitting">
+      {{ submitting ? 'Creating account...' : 'Register' }}
+    </button>
+  </form>
+
+  <p class="switch-link">Already have an account? <a [routerLink]="['/login']">Log In</a></p>
+</div>
